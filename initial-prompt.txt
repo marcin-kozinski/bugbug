@@ -1,0 +1,1 @@
+<paste the prompt for your patch provided by moz:patch_review (MCP), removing the system prompt (the part above "Current date:"); feel free to edit the extra context to test things>

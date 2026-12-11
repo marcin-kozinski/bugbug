@@ -258,18 +258,16 @@ class CodeReviewTool(GenerativeModelTool):
             content_overrides=self._content_overrides,
         )
 
-        messages = [
-            HumanMessage(
-                await self.generate_initial_prompt(
-                    patch, patch_summary, external_context, stack
-                )
-            )
-        ]
+        initial_prompt = await self.generate_initial_prompt(patch, patch_summary, external_context, stack)
+        return await self.generate_review_comments_from_prompt(patch, initial_prompt), manifest
+
+    async def generate_review_comments_from_prompt(self, patch, initial_prompt):
+        messages = [HumanMessage(initial_prompt)]
         for attempt in range(2):
             result = await self._invoke_review_agent(patch, messages)
 
             if result is not None and result.get("structured_response") is not None:
-                return result["structured_response"], manifest
+                return result["structured_response"]
 
             if attempt == 0 and result is not None:
                 logger.warning("Review agent returned no structured response; retrying")

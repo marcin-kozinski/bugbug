@@ -48,7 +48,7 @@ class CodeReviewContext:
 
 @cache
 def _get_client() -> AsyncSearchfoxClient:
-    return AsyncSearchfoxClient()
+    return AsyncSearchfoxClient(log_requests=True)
 
 
 async def _fetch_file(
